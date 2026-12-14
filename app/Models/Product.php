@@ -2,12 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
-    use HasFactory;
     protected $table = 'products';
     protected $primaryKey = 'id_product';
     protected $fillable = [
@@ -18,4 +17,11 @@ class Product extends Model
         'id_category',
     ];
 
+    /**
+     * Relasi Many-to-One: Setiap produk dimiliki oleh satu kategori produk.
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(CategoryProduct::class, 'id_category', 'id_category');
+    }
 }
